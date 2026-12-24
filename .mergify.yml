@@ -1,0 +1,11 @@
+queue_rules:
+  - name: db127go
+    queue_conditions:
+      - label = db127-go
+    merge_conditions:
+      - base = main
+  - name: db127wait
+    queue_conditions:
+      - label = db127-wait-go
+    merge_conditions:
+      - check-success = db127-gate
